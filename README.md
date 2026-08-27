@@ -19,10 +19,11 @@ delivery does not add latency to the response.
 
 ## Data sent
 
-The Worker sends the request timestamp, user agent, host, path, connecting IP,
-country, response status, and response byte count. It does not send request or
-response bodies, cookies, or arbitrary headers. ALG retains the connecting IP
-only for recognized coding-agent user agents.
+The Worker sends the request timestamp, user agent, host, path (without the
+query string), connecting IP, country, response status, and response byte
+count. It does not send request or response bodies, cookies, query parameters,
+or arbitrary headers. ALG retains the connecting IP only for recognized
+coding-agent user agents.
 
 ## Local development
 

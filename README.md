@@ -1,4 +1,4 @@
-# ALG Agent Traffic Worker
+# Gauge Agent Traffic Worker
 
 Forward minimal HTTP request metadata from a Cloudflare-proxied hostname to
 [Gauge](https://withgauge.com/#agents). The Worker passes every request and

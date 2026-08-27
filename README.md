@@ -1,7 +1,7 @@
 # ALG Agent Traffic Worker
 
 Forward minimal HTTP request metadata from a Cloudflare-proxied hostname to
-[ALG Agent Traffic](https://withalg.com). The Worker passes every request and
+[Gauge](https://withgauge.com/#agents). The Worker passes every request and
 response through unchanged, then sends the metadata asynchronously so log
 delivery does not add latency to the response.
 
@@ -9,7 +9,7 @@ delivery does not add latency to the response.
 
 ## Setup
 
-1. Create a Cloudflare source in ALG and save its endpoint and one-time secret.
+1. Create a Cloudflare source in [Gauge](https://agents.withgauge.com) and save its endpoint and one-time secret.
 2. Use **Deploy to Cloudflare** and enter those values for
    `ALG_AGENT_TRAFFIC_ENDPOINT` and `ALG_AGENT_TRAFFIC_SECRET`.
 3. In **Workers & Pages**, open the deployed Worker, then add a route under

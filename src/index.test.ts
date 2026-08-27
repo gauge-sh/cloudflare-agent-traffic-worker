@@ -20,7 +20,7 @@ describe("eventFrom", () => {
     expect(eventFrom(request, response)).toEqual({
       EdgeStartTimestamp: "2026-08-26T12:34:56.000Z",
       ClientRequestUserAgent: "claude-code/1.0",
-      ClientRequestPath: "/guide?q=agent",
+      ClientRequestPath: "/guide",
       ClientRequestHost: "docs.example.com",
       ClientIP: "203.0.113.42",
       EdgeResponseStatus: 200,
@@ -28,6 +28,18 @@ describe("eventFrom", () => {
       ClientCountry: "US",
     });
     vi.useRealTimers();
+  });
+
+  it("does not forward potentially sensitive query strings", () => {
+    const event = eventFrom(
+      new Request("https://docs.example.com/guide?token=secret&email=a%40b.com"),
+      new Response(null, { status: 200 }),
+    );
+
+    expect(event.ClientRequestPath).toBe("/guide");
+    expect(JSON.stringify(event)).not.toContain("token");
+    expect(JSON.stringify(event)).not.toContain("secret");
+    expect(JSON.stringify(event)).not.toContain("email");
   });
 
   it("uses safe defaults when optional metadata is unavailable", () => {

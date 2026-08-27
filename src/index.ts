@@ -28,7 +28,9 @@ export function eventFrom(
   return {
     EdgeStartTimestamp: new Date().toISOString(),
     ClientRequestUserAgent: request.headers.get("user-agent") ?? "",
-    ClientRequestPath: `${url.pathname}${url.search}`,
+    // Query strings can contain credentials or other sensitive values. The
+    // path is sufficient for resource-level traffic analysis.
+    ClientRequestPath: url.pathname,
     ClientRequestHost: url.hostname,
     ClientIP: request.headers.get("cf-connecting-ip") ?? "",
     EdgeResponseStatus: response.status,
